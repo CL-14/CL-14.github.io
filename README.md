@@ -1,21 +1,28 @@
-# Personal Portfolio & Web Development Sandbox
+# Antonio Cruel's website
 
-Welcome to my personal portfolio and coursework repository! This site is hosted live on [GitHub Pages](https://CL-14.github.io). It serves as a centralized hub showcasing various web design projects, responsive layouts, and frontend programming exercises completed during my studies.
+My personal site: a departures board of things I've built. Plain HTML and CSS, with no framework, build step,
+cookies or tracking.
 
-## Project Structure & Contents
+## Work on it
 
-### Portfolio Projects (`/portfolio`)
-A collection of complete, responsive mini-sites and specialized design implementations:
-* **Crypto Wallet:** A modern financial tracking and crypto dashboard interface.
-* **Fashion Showcase:** A stylistic layout featuring e-commerce product grids and video elements.
-* **Smoothies App:** A vibrant product landing page with custom branding assets.
-* **Store & Multi-Column Layouts:** Structured content pages focusing on modern CSS Grid and Flexbox design patterns.
+```bash
+python3 -m http.server 8000    # then open http://localhost:8000
+```
 
-### Exercises & Labs (`/exercises`)
-Practical demonstrations of core HTML5 and CSS3 concepts:
-* Advanced Hero sections (Images, Text overlays, and Video backgrounds).
-* Interactive layout drills and multi-page navigational structures.
+| File | What's in it |
+| --- | --- |
+| `index.html` | The page in English |
+| `es/index.html` | The page in Spanish. Change both when you edit one. |
+| `style.css` | The look. Colours are at the top. |
+| `404.html` | The "never showed up" page |
+| `_headers` | Security headers, read by Cloudflare |
 
-## Tech
-* **Markup & Styling:** HTML5, CSS3 (Custom CSS, Flexbox, Grid)
-* **Hosting:** GitHub Pages (`CL-14.github.io`)
+**Add a project:** copy an `<article class="project">`, give it a new `id`, put its image in `images/`, then add
+a row to the departures board that links to that `id`.
+
+**Add a section:** copy the `about` section, change its `id` and heading, and link it in the `<nav>`.
+
+## Credits
+
+Fonts: [Overpass](https://github.com/RedHatOfficial/Overpass), [Doto](https://github.com/oliverlalan/Doto) and
+[DotGothic16](https://github.com/fontworks-fonts/DotGothic16) (only the letters だら), all under the SIL Open Font License (see `fonts/`).

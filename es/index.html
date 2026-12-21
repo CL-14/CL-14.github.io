@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es-419">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Antonio Cruel, desarrollo de software en Dublín</title>
+    <meta
+      name="description"
+      content="Antonio Cruel desarrolla software en Dublín, sobre todo con C# y .NET. Entre sus proyectos hay un rastreador en vivo de los autobuses fantasma de Irlanda y un juego de ritmo."
+    />
+    <link rel="alternate" hreflang="en" href="https://velvetlogic.dev/" />
+    <link rel="alternate" hreflang="es" href="https://velvetlogic.dev/es/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../fonts/overpass.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <header class="top">
+      <a class="name" href="#main">Antonio Cruel</a>
+      <nav aria-label="Principal">
+        <a href="#projects">Proyectos</a>
+        <a href="#about">Sobre mí</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+      <a class="lang" href="../" lang="en" hreflang="en">English</a>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="intro">
+          <h1>Hago software y espero muchos autobuses.</h1>
+          <p>
+            Soy de Maracaibo, Venezuela, y desarrollo software en Dublín, sobre todo con C# y .NET. Uno de mis proyectos sigue en vivo los datos de los autobuses de Irlanda para encontrar los que nunca llegan.
+          </p>
+        </div>
+
+        <!-- DEPARTURES BOARD
+           Spanish version of ../index.html. When you change one page, change the other too. -->
+        <div class="board">
+          <h2>Salidas</h2>
+          <ul>
+            <li data-ghost>
+              <a href="#ghost-bus"
+                ><span class="route">E1</span> <span class="to">Ghost Bus</span>
+                <span class="when">En mar 2027</span></a
+              >
+            </li>
+            <li>
+              <a href="#daradara"
+                ><span class="route">15</span> <span class="to">DaraDara</span>
+                <span class="when">Jugar ya</span></a
+              >
+            </li>
+            <li>
+              <a href="#drivenow"
+                ><span class="route">F1</span> <span class="to">DriveNow</span>
+                <span class="when">Llegó</span></a
+              >
+            </li>
+            <li>
+              <a href="#college"
+                ><span class="route">16</span>
+                <span class="to">VGC College</span>
+                <span class="when">Llegó</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Proyectos</h2>
+
+        <article class="project ghost" id="ghost-bus">
+          <div class="text">
+            <h3>¿Dónde está ese autobús fantasma?</h3>
+            <p>
+              Un autobús fantasma aparece en el horario, se anuncia que va a llegar y nunca llega. Esta aplicación revisa día y noche los datos de transporte de Irlanda y los cuenta. Tiene un mapa en vivo, un buscador de paradas y cifras de confiabilidad de cada ruta.
+            </p>
+            <p>
+              Es mi proyecto de grado y funciona en un servidor que tengo en casa. En sus primeros 30 días consultó los datos en vivo 43.399 veces, y el 99,7 % de esas consultas salió bien.
+            </p>
+            <p class="tech">
+              C#, .NET 10, Blazor, SQLite, Protobuf, Docker, Cloudflare Tunnel
+            </p>
+            <p class="links">
+              <a href="https://github.com/CL-14/Dotnet_TFI_Project"
+                >Código y documentación (en inglés)</a
+              >
+            </p>
+          </div>
+          <ol class="line" aria-label="El recorrido de los datos">
+            <li>
+              <strong>Datos en vivo</strong> Posiciones, predicciones y avisos de la autoridad nacional de transporte
+            </li>
+            <li>
+              <strong>Recolector</strong> Pide datos nuevos día y noche, y se recupera solo de los errores de red
+            </li>
+            <li>
+              <strong>Base de datos</strong> Recuerda qué viajes se anunciaron y cuáles se vieron de verdad
+            </li>
+            <li>
+              <strong>Sitio web</strong> Muestra los autobuses, y también los que desaparecieron
+            </li>
+          </ol>
+        </article>
+
+        <article class="project" id="daradara">
+          <img
+            src="../images/daradara.webp"
+            width="1200"
+            height="677"
+            alt="Daraだら, un juego de ritmo en pixel art"
+          />
+          <div class="text">
+            <h3>Dara<span lang="ja">だら</span></h3>
+            <p>
+              Jo quiere volver a casa después de clases, pero la atacan las tareas, el spam y cosas peores. Es un juego de ritmo en el que te defiendes y atacas al compás de la música.
+            </p>
+            <p>
+              El ritmo se mide con el reloj del audio, y hay una pantalla de calibración para audífonos con retraso. También hice una herramienta para grabar los golpes de cada canción.
+            </p>
+            <p class="tech">Unity, C#, shaders propios</p>
+            <p class="links">
+              <a
+                href="https://play.unity.com/en/games/efa3a5c4-3487-44d0-8fb4-b2a5ede4a6bb/dara"
+                >Jugar en el navegador</a
+              >
+              <a href="https://github.com/CL-14/DaraDara">Código</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="drivenow">
+          <img
+            src="../images/drivenow.webp"
+            width="1280"
+            height="800"
+            loading="lazy"
+            alt="Panel de DriveNow con cifras de la flota y los alquileres en curso"
+          />
+          <div class="text">
+            <h3>DriveNow</h3>
+            <p>
+              Un sistema de alquiler de carros para el personal de una sucursal: permite administrar la flota, tomar reservas y ver qué carros están alquilados hoy. Trabajo en alquiler de carros, así que sé lo que pasa cuando le prometen el mismo carro a dos personas.
+            </p>
+            <p>
+              Aquí no puede pasar, aunque las dos reservas lleguen en el mismo instante.
+            </p>
+            <p class="tech">
+              C#, API con ASP.NET Core, Blazor, EF Core, SQLite, Docker
+            </p>
+            <p class="links">
+              <a href="https://github.com/CL-14/Car-Rental-Management-System"
+                >Código</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="college">
+          <img
+            src="../images/college.webp"
+            width="1280"
+            height="823"
+            loading="lazy"
+            alt="Libro de notas de VGC College, como lo ve un profesor"
+          />
+          <div class="text">
+            <h3>VGC College</h3>
+            <p>
+              Un sistema de gestión para un instituto con varias sedes. Administradores, profesores y estudiantes ven solo lo que les corresponde, y las notas de los exámenes quedan ocultas hasta que se publican.
+            </p>
+            <p class="tech">C#, ASP.NET Core MVC, Identity, EF Core, xUnit</p>
+            <p class="links">
+              <a
+                href="https://github.com/CL-14/csharp-aspnet-mvc-college-management"
+                >Código</a>
+            </p>
+          </div>
+        </article>
+
+        <h3 class="more-title">Proyectos más pequeños</h3>
+        <ul class="more">
+          <li>
+            <a href="https://github.com/CL-14/customer-balance-sensor-tracker"
+              >Customer Balance Tracker</a
+            >
+            Una aplicación de Android con datos en la nube y el precio del bitcoin en vivo. Kotlin,
+            Compose, Firestore.
+          </li>
+          <li>
+            <a
+              href="https://github.com/CL-14/csharp-aspnet-mvc-food-safety-tracker"
+              >Food Safety Tracker</a
+            >
+            Inspecciones de seguridad alimentaria y su seguimiento, para inspectores municipales. C#, ASP.NET Core
+            MVC.
+          </li>
+          <li>
+            <a href="https://github.com/CL-14/python-tfi-gtfs-bus-tracker"
+              >Dublin Bus Tracker</a
+            >
+            El pequeño prototipo que terminó convirtiéndose en Ghost Bus. Python, SQLite.
+          </li>
+          <li>
+            <a href="https://github.com/CL-14/pdf-to-word-converter"
+              >PDF to Word Converter</a
+            >
+            Una herramienta de escritorio que convierte archivos de PDF a Word sin anuncios ni registros. Python.
+          </li>
+        </ul>
+      </section>
+
+      <section id="about" class="about">
+        <h2>Sobre mí</h2>
+        <div>
+          <p>
+            Estoy en el último año de la carrera de Computación en Dorset College Dublin, y llevo unos tres años trabajando en Europcar Mobility Group.
+          </p>
+          <p>
+            Java fue mi primer lenguaje de programación. Ahora uso sobre todo C#, con algo de Kotlin y Python, y hago juegos en Unity. Uso Linux todos los días, tanto en mi laptop como en el servidor de Ghost Bus.
+          </p>
+          <p>
+            Busco trabajo en desarrollo de software: a medio tiempo por ahora, y a tiempo completo desde mayo de 2027.
+          </p>
+          <p>
+            Además, he visto al menos un panda rojo en mi vida. Son muy tímidos, y adorables.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2>Contacto</h2>
+        <div>
+          <p>Si tienes un trabajo, un proyecto o una pregunta, escríbeme.</p>
+          <p class="email">
+            <a href="mailto:antonioc.adolfo@gmail.com"
+              >antonioc.adolfo@gmail.com</a
+            >
+          </p>
+          <p class="links">
+            <a href="https://github.com/CL-14">GitHub</a>
+            <a href="https://www.linkedin.com/in/antonio-c-8b2a29234/"
+              >LinkedIn</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Hecho en Dublín. Sin cookies ni rastreo.</p>
+    </footer>
+  </body>
+</html>

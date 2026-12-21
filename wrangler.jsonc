@@ -1,0 +1,10 @@
+// Tells Cloudflare how to publish this site. The name must match the Worker in the dashboard.
+{
+  "name": "cl-14-github-io",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page" // show 404.html for unknown addresses
+  }
+}

@@ -1,10 +1,22 @@
 // Tells Cloudflare how to publish this site. The name must match the Worker in the dashboard.
 {
   "name": "cl-14-github-io",
+  "main": "worker/index.js", // the server code for /writing and /desk
   "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
   "assets": {
     "directory": ".",
-    "not_found_handling": "404-page" // show 404.html for unknown addresses
-  }
+    "binding": "ASSETS", // lets the server code hand a request back to the plain files
+    "not_found_handling": "404-page", // show 404.html for unknown addresses
+    "run_worker_first": ["/writing", "/writing/*", "/desk", "/desk/*"] // everything else skips the server code
+  },
+  // Where the writing is stored. The id is only a name for the database and doesn't give access to it.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "writing",
+      "database_id": "78d407d1-0d8d-4710-959c-f2ac57abcaeb",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

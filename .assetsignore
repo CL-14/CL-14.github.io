@@ -5,3 +5,10 @@ node_modules
 .assetsignore
 README.md
 wrangler.jsonc
+.gitignore
+.dev.vars*
+.env*
+writing-export-*
+worker
+migrations
+test

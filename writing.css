@@ -1,0 +1,96 @@
+/* The public writing pages and the desk. Colours and fonts come from style.css. */
+
+:root {
+  --paper: #fff; /* fields, and anything else you write on */
+  --on-accent: #fff; /* text on a green button */
+  --error: #a3211b;
+  --cut: #7d1712;
+  --cut-back: #fbdcd9;
+  --added: #00402f;
+  --added-back: #cfeee0;
+}
+
+/* Dark mode, switched by js/theme.js. Only these pages load this file, so the rest of the site stays light. */
+:root[data-theme="dark"] {
+  --ground: #141916;
+  --ink: #d9dfdb;
+  --quiet: #9caaa4;
+  --rule: #333d38;
+  --accent: #6fcbaa;
+  --paper: #1c2320;
+  --on-accent: #10201a;
+  --error: #ff9d94;
+  --cut: #ffb3ab;
+  --cut-back: #4a2320;
+  --added: #a5ecce;
+  --added-back: #17432f;
+  color-scheme: dark; /* scrollbars and drop-down lists */
+}
+[data-theme="dark"] .skip:focus { color: var(--ground); }
+
+#theme { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#theme:hover { text-decoration: underline; }
+
+/* Public pages */
+main.writing { max-width: 44rem; margin-inline: auto; padding: 2rem 1.5rem 5rem; }
+.writing h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin-bottom: 1rem; }
+.posts { margin-top: 2.5rem; }
+.posts li { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.posts a { font-size: 1.375rem; font-weight: 700; }
+.details { color: var(--quiet); font-size: 1rem; margin: 0.25rem 0 0; }
+.writing article { margin-bottom: 3rem; }
+
+/* The text of a post, on the public page and in the preview. style.css removes list markers, so they return here. */
+.prose { margin-top: 2rem; line-height: 1.7; overflow-wrap: break-word; }
+.prose > * { max-width: 60ch; margin: 0 0 1.25rem; }
+.prose h2, .prose h3, .prose h4 { margin-top: 2.5rem; }
+.prose h2 { font-size: 1.75rem; }
+.prose h3 { font-size: 1.375rem; }
+.prose ul { list-style: disc; padding-left: 1.5rem; }
+.prose ol { list-style: decimal; padding-left: 1.75rem; }
+.prose blockquote { padding-left: 1.25rem; border-left: 4px solid var(--accent); color: var(--quiet); }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose hr { width: 6rem; margin: 2.5rem 0; border: 0; border-top: 2px solid var(--ink); }
+.prose pre { overflow-x: auto; padding: 1rem; background: var(--paper); border: 1px solid var(--rule); font-size: 1rem; }
+
+/* The desk */
+.desk { max-width: var(--width); margin-inline: auto; padding: 1rem 1.5rem 5rem; display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; align-items: start; }
+.desk > section { max-width: none; margin: 0; padding: 0; min-width: 0; } /* undoes the page sections in style.css */
+.desk [hidden] { display: none !important; } /* always wins, even over #drafts below */
+.desk button, .desk input, .desk select, .desk textarea { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--quiet); border-radius: 0.4rem; }
+.desk button { padding: 0.45rem 0.9rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.desk button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.desk button:disabled { opacity: 0.5; cursor: default; }
+.desk .main-action, .desk .main-action:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.shelf ul { margin-top: 1.25rem; }
+.shelf li { border-top: 1px solid var(--rule); }
+.desk .shelf li button { display: block; width: 100%; padding: 0.75rem 0.5rem; text-align: left; font-weight: 400; background: none; border: 0; border-radius: 0; overflow-wrap: anywhere; }
+.desk .shelf li button[aria-current="true"] { background: var(--paper); }
+.shelf li strong { display: block; line-height: 1.3; }
+.shelf li span { color: var(--quiet); font-size: 0.9375rem; }
+
+.editor { display: grid; gap: 1rem; }
+.editor p { margin: 0; max-width: none; }
+.editor label { display: block; font-size: 1rem; font-weight: 600; }
+.editor input, .editor textarea, .editor select { display: block; margin-top: 0.3rem; padding: 0.6rem 0.75rem; font-weight: 400; }
+.editor input, .editor textarea { width: 100%; }
+.editor input { font-size: 1.375rem; font-weight: 700; }
+.editor textarea { font-size: 1.125rem; line-height: 1.7; resize: vertical; }
+.state strong { padding: 0.15rem 0.6rem; border-radius: 0.4rem; background: var(--ink); color: var(--ground); font-size: 1rem; }
+.state strong.public { background: var(--led); color: var(--board); } /* amber, so public posts stand out */
+.state span { margin-left: 0.5rem; font-size: 1rem; }
+.hint { color: var(--quiet); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+#status { min-height: 1.6em; font-size: 1rem; }
+#status.error { color: var(--error); font-weight: 600; }
+
+#drafts { display: grid; gap: 1rem; justify-items: start; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+#diff { width: 100%; padding: 1rem 1.25rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 0.4rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.desk del { background: var(--cut-back); color: var(--cut); }
+.desk ins { background: var(--added-back); color: var(--added); text-decoration: none; }
+
+@media (max-width: 48rem) {
+  .desk { grid-template-columns: 1fr; gap: 2rem; }
+  .shelf ul { max-height: 14rem; overflow-y: auto; }
+}

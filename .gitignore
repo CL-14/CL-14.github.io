@@ -1,0 +1,8 @@
+# Wrangler's local files, including the practice database
+.wrangler
+node_modules
+# Local settings
+.dev.vars*
+.env*
+# Downloads from the desk. They contain private writing.
+writing-export-*
